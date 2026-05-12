@@ -166,7 +166,8 @@ class NewsScraperNankai:
                 except Exception as e:
                     logging.error(f"线程执行出错: {e}")
 
-        logging.info(f"全部新闻条目抓取完毕")
+        logging.info(f"抓取完毕")          
+   # modified spider.py
 
 if __name__ == "__main__":
     scraper = NewsScraperNankai()

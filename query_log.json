@@ -1,8 +1,7 @@
 [
-    {
-        "query": "\u8ba1\u7b97",
+    {    # 删除了timestamp
+        "query": "\u8ba1\u7b97",     
         "type": "document",
-        "timestamp": "2025-06-11T12:43:52.347727"
     },
     {
         "query": "\u8868",
