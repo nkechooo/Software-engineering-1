@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="zh">
+
+<head>
+    <meta charset="UTF-8">
+    <title>NKU</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <style>
+        .search-form {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .search-form input[type="text"],
+        .search-form select,
+        .search-form button {
+            padding: 10px;
+            margin: 5px;
+        }
+        .search-form input[type="text"] {
+            width: 300px;
+        }
+        .search-form select {
+            width: 200px;
+        }
+        .search-form button {
+            background-color: #2d6cdf;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100px;
+            font-size: 1em;
+        }
+        .search-form button:hover {
+            background-color: #174a8c;
+        }
+    
+        #autocomplete-list {
+            position: absolute;
+            background: #fff;
+            border: 1px solid #ccc;
+            z-index: 1001;
+            width: 300px;
+            max-height: 200px;
+            overflow-y: auto;
+            display: none;
+            left: 0;
+            top: 45px;
+            box-shadow: 0px 8px 16px rgba(44,108,223,0.08);
+        }
+        #autocomplete-list li {
+            padding: 6px 12px;
+            cursor: pointer;
+        }
+        #autocomplete-list li:hover {
+            background: #f0f0f0;
+        }
+        .user-bar {
+            margin: 10px 0 0 0;
+            text-align: right;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .user-bar a {
+            color: #2d6cdf;
+            margin: 0 8px;
+            text-decoration: none;
+        }
+        .user-bar a:hover {
+            text-decoration: underline;
+        }
+        .logo-img {
+            margin-bottom: 20px;
+            max-width: 220px;
+        }
+        .results-container {
+            max-width: 800px;
+            margin: 30px auto 0 auto;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(44,108,223,0.08);
+            padding: 30px 36px 28px 36px;
+        }
+        .search-results {
+            margin-top: 30px;
+        }
+        .result-item {
+            border-bottom: 1px solid #eee;
+            padding: 16px 0;
+        }
+        .result-title {
+            font-size: 1.1em;
+            color: #2d6cdf;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        .result-title:hover {
+            text-decoration: underline;
+        }
+        .snapshot-link {
+            margin-left: 10px;
+            font-size: 0.95em;
+            color: #888;
+        }
+        .result-meta {
+            font-size: 0.9em;
+            color: #888;
+            margin: 4px 0;
+        }
+        .result-snippet {
+            margin-top: 6px;
+            font-size: 1em;
+            color: #333;
+        }
+        .pagination {
+            margin-top: 24px;
+            text-align: center;
+        }
+        .pagination button {
+            margin: 0 8px;
+            padding: 6px 16px;
+            border: none;
+            border-radius: 4px;
+            background: #2d6cdf;
+            color: #fff;
+            cursor: pointer;
+        }
+        .pagination .current {
+            margin: 0 8px;
+            font-weight: bold;
+        }
+        .search-box-wrapper {
+            position: relative;
+            display: inline-block;
+        }
+
+    #recent-searches {
+        position: absolute;
+        background: #fff;
+        border: 1px solid #ccc;
+        padding: 10px 0 0 0;
+        display: none;
+        width: 300px;          
+        top: 45px;             
+        left: 0;               
+        box-shadow: 0 4px 24px rgba(44,108,223,0.13);
+        z-index: 1000;
+        text-align: left;
+        border-radius: 14px;
+        transition: box-shadow 0.2s;
+        overflow: hidden;
+    }
+    #recent-searches ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        max-height: 220px;
+        overflow-y: auto;
+    }
+    #recent-searches li {
+        padding: 10px 22px;
+        cursor: pointer;
+        border-radius: 8px;
+        margin: 2px 8px;
+        font-size: 1.05em;
+        transition: background 0.15s;
+        display: flex;
+        align-items: center;
+    }
+    #recent-searches li:hover {
+        background: #f0f4ff;
+        color: #174a8c;
+    }
+    #recent-searches .history-title {
+        font-weight: bold;
+        color: #666;
+        font-size: 1em;
+        padding: 4px 22px 8px 22px;
+        margin-bottom: 2px;
+        border-bottom: 1px solid #eee;
+        border-radius: 14px 14px 0 0;
+        background: #f8faff;
+        cursor: default;
+    }
+    #close-history {
+        font-size: 13px;
+        color: #888;
+        padding: 0 18px 12px 0;
+        text-decoration: none;
+        display: inline-block;
+        transition: color 0.15s;
+    }
+    #close-history:hover {
+        color: #2d6cdf;
+        text-decoration: underline;
+    }
+            #autocomplete-list {
+                position: absolute;
+                background: #fff;
+                border: 1px solid #ccc;
+                z-index: 1001;
+                width: 300px;
+                max-height: 260px;
+                overflow-y: auto;
+                display: none;
+                left: 0;
+                top: 45px;
+                box-shadow: 0 4px 24px rgba(44,108,223,0.13);
+                border-radius: 12px; 
+                padding: 10px 0 10px 0;
+                transition: box-shadow 0.2s;
+            }
+            #autocomplete-list li {
+                padding: 8px 18px;
+                cursor: pointer;
+                border-radius: 8px; 
+                margin: 2px 8px;
+                list-style: none;
+                font-size: 1.05em;
+                transition: background 0.15s;
+                display: flex;
+                align-items: center;
+            }
+            #autocomplete-list li:hover {
+                background: #f0f4ff;
+                color: #174a8c;
+            }
+            #autocomplete-list .autocomplete-title {
+                font-weight: bold;
+                color: #666;
+                font-size: 1em;
+                padding: 4px 18px 8px 18px;
+                margin-bottom: 2px;
+                border-bottom: 1px solid #eee;
+                border-radius: 8px 8px 0 0;
+                background: #f8faff;
+                cursor: default;
+            }
+        </style>
+    </style>
+</head>
+
+<body>
+    <div class="header" style="text-align:center;">
+        <h1>NKU</h1>
+    </div>
+
+    <div class="results-container">
+        {% if message %}
+        <p style="color: red;">{{ message }}</p>
+        {% endif %}
+
+        <!-- 用户状态显示 -->
+        <div class="user-bar">
+            {% if logged_in %}
+            当前用户：{{ user_id }} |
+            <a href="/logout">登出</a> |
+            <a href="/history">历史记录</a> |
+            <a href="/user_home">用户主页</a>
+            {% else %}
+            <a href="/login">登录</a> | <a href="/register">注册</a> | <a href="/history">历史记录</a>
+            {% endif %}
+        </div>
+
+        <!-- 搜索表单 -->
+        <form class="search-form" action="/search" method="post" autocomplete="off">
+            <div class="search-box-wrapper">
+                <input type="text" name="q" id="search-box" placeholder="输入查询词..." autocomplete="off" required value="{{ query or '' }}">
+                <ul id="autocomplete-list"></ul>
+                <div id="recent-searches">
+                    <ul id="search-history" style="margin:0;padding:8px 0;list-style:none;"></ul>
+                    <div style="text-align:right;padding:0 8px 8px 0;">
+                        <a href="#" id="close-history" style="font-size:12px;color:#888;">关闭历史</a>
+                    </div>
+                </div>
+            </div>
+            <select id="type" name="type">
+                <option value="standard" {% if request.form.get('type') == 'standard' %}selected{% endif %}>标准查询</option>
+                <option value="phrase" {% if request.form.get('type') == 'phrase' %}selected{% endif %}>短语查询</option>
+                <option value="document" {% if request.form.get('type') == 'document' %}selected{% endif %}>文档查询</option>
+                <option value="wildcard" {% if request.form.get('type') == 'wildcard' %}selected{% endif %}>通配符查询</option>
+            </select>
+            <button type="submit">搜索</button>
+        </form>
+       
+        {% if results is defined %}
+        <div style="margin-bottom: 18px;">
+            <a href="/" style="color:#174a8c;font-weight:bold;text-decoration:none;font-size:16px;">返回首页</a>
+        </div>
+        {% endif %}
+        
+        {% if results is defined and query_type == 'document' %}
+            <form method="post" action="/search" style="margin-bottom: 20px; text-align:center;">
+                <input type="hidden" name="q" value="{{ query }}">
+                <input type="hidden" name="type" value="document">
+                <input type="hidden" name="page" value="{{ page }}">
+                <label>文档类型筛选：</label>
+                <label><input type="checkbox" name="filetype" value="pdf" {% if 'pdf' in filetypes %}checked{% endif %}> PDF</label>
+                <label><input type="checkbox" name="filetype" value="doc" {% if 'doc' in filetypes %}checked{% endif %}> DOC</label>
+                <label><input type="checkbox" name="filetype" value="docx" {% if 'docx' in filetypes %}checked{% endif %}> DOCX</label>
+                <label><input type="checkbox" name="filetype" value="xls" {% if 'xls' in filetypes %}checked{% endif %}> XLS</label>
+                <label><input type="checkbox" name="filetype" value="xlsx" {% if 'xlsx' in filetypes %}checked{% endif %}> XLSX</label>
+                <button type="submit">筛选</button>
+            </form>
+        {% endif %}
+
+        <!-- 查询结果显示区 -->
+        {% if results is defined %}
+        <div class="search-results">
+            <p>共找到约 {{ total_results }} 条结果</p>
+                                
+                {% for r in results %}
+                <div class="result-item">
+                    <a class="result-title" href="{{ r.url }}" target="_blank">{{ r.title }}</a>
+                    {% if r.snapshot_hash %}
+                    <a class="snapshot-link" href="/snapshot?snapshot_hash={{ r.snapshot_hash }}" target="_blank">网页快照</a>
+                    {% endif %}
+                  
+                    <div class="result-meta">
+                        <a href="{{ r.url }}" target="_blank" style="color: #1a7f37; font-size:0.98em; text-decoration:none;">
+                            {{ r.url }}
+                        </a>
+                    </div>
+                    <div class="result-snippet">{{ r.snippet }}</div>
+                    {% if query_type == 'document' %}
+                    <div style="margin-top:8px; font-size:0.98em; color:#222;">
+                        <div>文件类型：{{ r.filetype|upper }}{% if r.date %}　上传时间：{{ r.date }}{% endif %}　文件名：{{ r.filename }}</div>
+                    </div>
+                    {% endif %}
+                </div>
+                {% endfor %}
+               
+            <!-- 分页 -->
+            <div class="pagination">
+                {% if page > 1 %}
+                <form method="post" action="/search" style="display:inline;">
+                    <input type="hidden" name="q" value="{{ query }}">
+                    <input type="hidden" name="type" value="{{ query_type }}">
+                    <input type="hidden" name="page" value="{{ page - 1 }}">
+                    {% for ft in filetypes %}
+                    <input type="hidden" name="filetype" value="{{ ft }}">
+                    {% endfor %}
+                    <button type="submit">上一页</button>
+                </form>
+                {% endif %}
+                <span class="current">{{ page }}</span>
+                {% if results|length == page_size %}
+                <form method="post" action="/search" style="display:inline;">
+                    <input type="hidden" name="q" value="{{ query }}">
+                    <input type="hidden" name="type" value="{{ query_type }}">
+                    <input type="hidden" name="page" value="{{ page + 1 }}">
+                    {% for ft in filetypes %}
+                    <input type="hidden" name="filetype" value="{{ ft }}">
+                    {% endfor %}
+                    <button type="submit">下一页</button>
+                </form>
+                {% endif %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    <script>
+    const searchBox = document.getElementById('search-box');
+    const recentSearchesDiv = document.getElementById('recent-searches');
+    const historyUl = document.getElementById('search-history');
+    const closeHistory = document.getElementById('close-history');
+    const autocompleteList = document.getElementById('autocomplete-list');
+
+  
+    searchBox.addEventListener('focus', showRecentSearches);
+
+    function showRecentSearches() {
+        fetch('/get_recent_searches')
+            .then(response => response.json())
+            .then(data => {
+                historyUl.innerHTML = '';
+                if (data.length === 0) {
+                    recentSearchesDiv.style.display = 'none';
+                    return;
+                }
+                data.forEach(item => {
+                    const li = document.createElement('li');
+                    li.textContent = item.query;
+                    li.style.cursor = 'pointer';
+                    li.style.padding = '4px 8px';
+                    li.addEventListener('click', () => {
+                        searchBox.value = item.query;
+                        recentSearchesDiv.style.display = 'none';
+                        autocompleteList.style.display = 'none';
+                    });
+                    historyUl.appendChild(li);
+                });
+               
+                recentSearchesDiv.style.width = searchBox.offsetWidth + 'px';
+                recentSearchesDiv.style.display = 'block';
+            })
+            .catch(error => console.error('Error fetching recent searches:', error));
+    }
+
+  
+    closeHistory.addEventListener('click', function(e) {
+        e.preventDefault();
+        recentSearchesDiv.style.display = 'none';
+    });
+
+   
+    searchBox.addEventListener('input', function () {
+        recentSearchesDiv.style.display = 'none';
+        const query = this.value.trim();
+        if (!query) {
+            autocompleteList.style.display = 'none';
+            return;
+        }
+        fetch(`/autocomplete?q=${encodeURIComponent(query)}`)
+            .then(res => res.json())
+            .then(data => {
+                autocompleteList.innerHTML = '';
+                if (data.length === 0) {
+                    autocompleteList.style.display = 'none';
+                    return;
+                }
+                data.forEach(item => {
+                    const li = document.createElement('li');
+                    li.textContent = item;
+                    li.onclick = function () {
+                        searchBox.value = item;
+                        autocompleteList.style.display = 'none';
+                    };
+                    autocompleteList.appendChild(li);
+                });
+                autocompleteList.style.width = searchBox.offsetWidth + 'px';
+                autocompleteList.style.display = 'block';
+            });
+    });
+
+   
+    document.addEventListener('click', function (e) {
+        if (e.target !== searchBox && !recentSearchesDiv.contains(e.target) && !autocompleteList.contains(e.target)) {
+            recentSearchesDiv.style.display = 'none';
+            autocompleteList.style.display = 'none';
+        }
+    });
+
+   
+    searchBox.addEventListener('focus', function () {
+        autocompleteList.style.display = 'none';
+    });
+    </script>
+</body>
+</html>

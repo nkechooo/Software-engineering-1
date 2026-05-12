@@ -1,0 +1,20 @@
+[
+    {
+        "user_id": "2312063",
+        "password": "123456",
+        "college": "\u8ba1\u7b97\u673a\u5b66\u9662",
+        "role": "\u672c\u79d1\u751f"
+    },
+    {
+        "user_id": "2312011",
+        "password": "111111",
+        "college": "\u4eba\u5de5\u667a\u80fd\u5b66\u9662",
+        "role": "\u7814\u7a76\u751f"
+    },
+    {
+        "user_id": "2312012",
+        "password": "222222",
+        "college": "\u5bc6\u7801\u5b66\u9662",
+        "role": "\u535a\u58eb"
+    }
+]

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh">
+
+<head>
+    <meta charset="UTF-8">
+    <title>查询历史记录</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f6f8fb;
+            margin: 0;
+            padding: 0;
+        }
+        .header {
+            text-align: center;
+            margin-top: 36px;
+        }
+        .history-container {
+            max-width: 700px;
+            margin: 40px auto 0 auto;
+            background: #fff;
+            border-radius: 14px;
+            box-shadow: 0 2px 12px rgba(44,108,223,0.08);
+            padding: 32px 36px 28px 36px;
+        }
+        h1 {
+            color: #2d6cdf;
+            margin-bottom: 18px;
+            font-size: 2em;
+        }
+        ul {
+            list-style-type: none;
+            padding: 0;
+            margin: 0 0 18px 0;
+        }
+        li {
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+            font-size: 1.08em;
+            color: #222;
+            text-align: left;
+        }
+        li:last-child {
+            border-bottom: none;
+        }
+        .back-link {
+            display: inline-block;
+            margin-top: 18px;
+            color: #2d6cdf;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.05em;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        .user-bar {
+            text-align: right;
+            margin-bottom: 18px;
+        }
+        .user-bar a {
+            color: #2d6cdf;
+            margin: 0 8px;
+            text-decoration: none;
+        }
+        .user-bar a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="header">
+        <h1>查询历史记录</h1>
+    </div>
+    <div class="history-container">
+        <div class="user-bar">
+            <a href="/">返回首页</a>
+            <a href="/user_home">用户主页</a>
+            <a href="/logout">登出</a>
+        </div>
+        {% if history and history|length > 0 %}
+        <ul>
+            {% for item in history %}
+            <li>
+                <span style="color:#888;">{{ item.timestamp }}</span>
+                ：<span style="color:#2d6cdf;">{{ item.query }}</span>
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p style="color:#888;text-align:center;">暂无历史记录</p>
+        {% endif %}
+        <a class="back-link" href="/">返回搜索</a>
+    </div>
+</body>
+
+</html>
